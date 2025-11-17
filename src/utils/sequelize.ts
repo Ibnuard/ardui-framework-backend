@@ -1,5 +1,6 @@
 import { db } from "../config";
 
+// init seqelize database and sync
 export function initSequelizewithDatabase() {
     // init sequelize instance
     db.sequelize.authenticate()
@@ -10,4 +11,19 @@ export function initSequelizewithDatabase() {
     db.sequelize.sync({ alter: true }).then(() => {
         console.log("Database synced");
     });
+}
+
+
+
+// use transaction wrapper
+export async function useTransaction<T>(handler: (t: any) => Promise<T>) {
+    const t = await db.sequelize.transaction();
+    try {
+        const result = await handler(t);
+        await t.commit();
+        return result;
+    } catch (err) {
+        await t.rollback();
+        throw err;
+    }
 }

@@ -5,9 +5,9 @@ import morgan from "morgan";
 
 import type MessageResponse from "./interfaces/message-response.js";
 
-import api from "./api/index.js";
-import { initSequelizewithDatabase } from "./services/sequelize.js";
-import { middlewares } from "./services/index.js";
+import routes from "./routes";
+import { errorMiddlewares } from "./middlewares/index.js";
+import { initSequelizewithDatabase } from "./utils/sequelize.js";
 
 const app = express();
 
@@ -25,9 +25,10 @@ app.get<object, MessageResponse>("/", (req, res) => {
   });
 });
 
-app.use("/api/v1", api);
+// initialize api routes
+app.use("/api/v1", routes);
 
-app.use(middlewares.notFound);
-app.use(middlewares.errorHandler);
+app.use(errorMiddlewares.notFound);
+app.use(errorMiddlewares.errorHandler);
 
 export default app;

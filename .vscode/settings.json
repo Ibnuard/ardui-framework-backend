@@ -1,30 +1,19 @@
 {
-  // Prettier dimatikan, kita pakai ESLint
-  "prettier.enable": false,
+  // Aktifkan Prettier
+  "prettier.enable": true,
 
-  // Format on Save harus true
+  // Format otomatis saat save
   "editor.formatOnSave": true,
 
-  // ESLint akan auto-fix saat save
+  // Default formatter menjadi Prettier
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+
+  // Hanya jalankan autofix ESLint untuk hal-hal non-formatting
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit"
   },
 
-  // Styling rules tidak ditampilkan sebagai error di editor
-  "eslint.rules.customizations": [
-    { "rule": "style/*", "severity": "off", "fixable": true },
-    { "rule": "format/*", "severity": "off", "fixable": true },
-    { "rule": "*-indent", "severity": "off", "fixable": true },
-    { "rule": "*-spacing", "severity": "off", "fixable": true },
-    { "rule": "*-spaces", "severity": "off", "fixable": true },
-    { "rule": "*-order", "severity": "off", "fixable": true },
-    { "rule": "*-dangle", "severity": "off", "fixable": true },
-    { "rule": "*-newline", "severity": "off", "fixable": true },
-    { "rule": "*quotes", "severity": "off", "fixable": true },
-    { "rule": "*semi", "severity": "off", "fixable": true }
-  ],
-
-  // File yang ingin divalidasi ESLint
+  // Validasi file dengan ESLint
   "eslint.validate": [
     "javascript",
     "javascriptreact",
@@ -48,8 +37,5 @@
     "scss",
     "pcss",
     "postcss"
-  ],
-
-  // Pastikan ESLint jadi default formatter
-  "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  ]
 }
