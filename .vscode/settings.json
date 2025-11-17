@@ -1,15 +1,16 @@
 {
-  // Disable the default formatter, use eslint instead
+  // Prettier dimatikan, kita pakai ESLint
   "prettier.enable": false,
-  "editor.formatOnSave": false,
 
-  // Auto fix
+  // Format on Save harus true
+  "editor.formatOnSave": true,
+
+  // ESLint akan auto-fix saat save
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit",
-    "source.organizeImports": "never"
+    "source.fixAll.eslint": true
   },
 
-  // Silent the stylistic rules in you IDE, but still auto fix them
+  // Styling rules tidak ditampilkan sebagai error di editor
   "eslint.rules.customizations": [
     { "rule": "style/*", "severity": "off", "fixable": true },
     { "rule": "format/*", "severity": "off", "fixable": true },
@@ -23,7 +24,7 @@
     { "rule": "*semi", "severity": "off", "fixable": true }
   ],
 
-  // Enable eslint for all supported languages
+  // File yang ingin divalidasi ESLint
   "eslint.validate": [
     "javascript",
     "javascriptreact",
@@ -47,5 +48,8 @@
     "scss",
     "pcss",
     "postcss"
-  ]
+  ],
+
+  // Pastikan ESLint jadi default formatter
+  "editor.defaultFormatter": "dbaeumer.vscode-eslint"
 }
