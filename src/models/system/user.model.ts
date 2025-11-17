@@ -3,8 +3,9 @@ import { sequelize } from "../../config/database";
 
 export interface UserAttributes {
   user_id: number;
-  username: string;
+  user_name: string;
   display_name: string;
+  user_email?: string | null;
   password: string;
   avatar_url?: string | null;
   role_id?: number | null;
@@ -12,12 +13,13 @@ export interface UserAttributes {
   is_locked: boolean
 }
 
-export interface UserCreation extends Optional<UserAttributes, "user_id"> {}
+export interface UserCreation extends Optional<UserAttributes, "user_id"> { }
 
 export class User extends Model<UserAttributes, UserCreation>
   implements UserAttributes {
   public user_id!: number;
-  public username!: string;
+  public user_name!: string;
+  public user_email!: string | null;
   public display_name!: string;
   public password!: string;
   public avatar_url!: string | null;
@@ -29,13 +31,14 @@ export class User extends Model<UserAttributes, UserCreation>
 User.init(
   {
     user_id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
-    username: { type: DataTypes.STRING, allowNull: false },
+    user_name: { type: DataTypes.STRING, allowNull: false },
     display_name: { type: DataTypes.STRING, allowNull: false },
+    user_email: { type: DataTypes.STRING },
     password: { type: DataTypes.STRING, allowNull: false },
     avatar_url: { type: DataTypes.STRING },
     role_id: { type: DataTypes.INTEGER },
     is_active: { type: DataTypes.BOOLEAN, defaultValue: true },
     is_locked: { type: DataTypes.BOOLEAN, defaultValue: false },
   },
-  { sequelize, tableName: "af_users" }
+  { sequelize, tableName: "users" }
 );

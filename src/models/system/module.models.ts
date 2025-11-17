@@ -20,7 +20,7 @@ export interface ModuleAttributes {
   approval_url?: string | null;
 }
 
-export interface ModuleCreation extends Optional<ModuleAttributes, "module_id"> {}
+export interface ModuleCreation extends Optional<ModuleAttributes, "module_id"> { }
 
 export class Module extends Model<ModuleAttributes, ModuleCreation>
   implements ModuleAttributes {
@@ -61,5 +61,5 @@ Module.init(
     detail_url: { type: DataTypes.STRING },
     approval_url: { type: DataTypes.STRING },
   },
-  { sequelize, tableName: "af_modules" }
+  { sequelize, tableName: "modules" }
 );

@@ -7,7 +7,7 @@ export interface SessionAttributes {
   user_token: string;
 }
 
-export interface SessionCreation extends Optional<SessionAttributes, "session_id"> {}
+export interface SessionCreation extends Optional<SessionAttributes, "session_id"> { }
 
 export class Session extends Model<SessionAttributes, SessionCreation> {
   session_id!: number;
@@ -22,5 +22,5 @@ Session.init(
     user_id: { type: DataTypes.INTEGER, allowNull: false },
     user_token: { type: DataTypes.STRING, allowNull: false },
   },
-  { sequelize, tableName: "af_user_sessions" }
+  { sequelize, tableName: "sessions" }
 );

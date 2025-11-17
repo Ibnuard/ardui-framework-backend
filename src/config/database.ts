@@ -8,4 +8,10 @@ export const sequelize = new Sequelize({
   password: process.env.DB_PASS,
   database: process.env.DB_NAME,
   logging: false,
+
+  define: {
+    underscored: true,
+    createdAt: "created_at",
+    updatedAt: "updated_at",
+  },
 });

@@ -7,7 +7,7 @@ export interface MenuAttributes {
   module_id: number;
 }
 
-export interface MenuCreation extends Optional<MenuAttributes, "menu_id"> {}
+export interface MenuCreation extends Optional<MenuAttributes, "menu_id"> { }
 
 export class Menu extends Model<MenuAttributes, MenuCreation>
   implements MenuAttributes {
@@ -22,5 +22,5 @@ Menu.init(
     user_id: { type: DataTypes.INTEGER, allowNull: false },
     module_id: { type: DataTypes.INTEGER, allowNull: false },
   },
-  { sequelize, tableName: "af_menu_access" }
+  { sequelize, tableName: "menu_access" }
 );

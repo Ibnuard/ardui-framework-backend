@@ -7,7 +7,7 @@ export interface RoleAttributes {
   role_type: string | null;
 }
 
-export interface RoleCreation extends Optional<RoleAttributes, "role_id"> {}
+export interface RoleCreation extends Optional<RoleAttributes, "role_id"> { }
 
 export class Role extends Model<RoleAttributes, RoleCreation>
   implements RoleAttributes {
@@ -22,5 +22,5 @@ Role.init(
     role_name: { type: DataTypes.STRING, allowNull: false },
     role_type: { type: DataTypes.STRING },
   },
-  { sequelize, tableName: "af_roles" }
+  { sequelize, tableName: "roles" }
 );

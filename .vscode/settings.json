@@ -7,7 +7,7 @@
 
   // ESLint akan auto-fix saat save
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": true
+    "source.fixAll.eslint": "explicit"
   },
 
   // Styling rules tidak ditampilkan sebagai error di editor

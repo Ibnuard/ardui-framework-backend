@@ -9,11 +9,11 @@ export interface ModuleFieldAttributes {
   required: boolean;
   validation?: string | null;
   order: number;
-  label?:string | null;
-  placeholder?:string | null;
+  label?: string | null;
+  placeholder?: string | null;
 }
 
-export interface ModuleFieldCreation extends Optional<ModuleFieldAttributes, "module_field_id"> {}
+export interface ModuleFieldCreation extends Optional<ModuleFieldAttributes, "module_field_id"> { }
 
 export class ModuleField extends Model<ModuleFieldAttributes, ModuleFieldCreation> {
   module_field_id!: number;
@@ -22,8 +22,8 @@ export class ModuleField extends Model<ModuleFieldAttributes, ModuleFieldCreatio
   type!: string;
   required!: boolean;
   validation!: string | null;
-  order!:number;
-  label!:string | null;
+  order!: number;
+  label!: string | null;
   placeholder!: string | null;
 }
 
@@ -39,5 +39,5 @@ ModuleField.init(
     label: { type: DataTypes.STRING },
     placeholder: { type: DataTypes.STRING },
   },
-  { sequelize, tableName: "af_module_fields" }
+  { sequelize, tableName: "module_fields" }
 );
