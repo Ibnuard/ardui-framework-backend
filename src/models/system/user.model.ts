@@ -10,22 +10,24 @@ export interface UserAttributes {
   avatar_url?: string | null;
   role_id?: number | null;
   is_active: boolean;
-  is_locked: boolean
+  is_locked: boolean;
 }
 
-export interface UserCreation extends Optional<UserAttributes, "user_id"> { }
+export interface UserCreation extends Optional<UserAttributes, "user_id"> {}
 
-export class User extends Model<UserAttributes, UserCreation>
-  implements UserAttributes {
-  public user_id!: number;
-  public user_name!: string;
-  public user_email!: string | null;
-  public display_name!: string;
-  public password!: string;
-  public avatar_url!: string | null;
-  public role_id!: number | null;
-  public is_active!: boolean;
-  public is_locked!: boolean;
+export class User
+  extends Model<UserAttributes, UserCreation>
+  implements UserAttributes
+{
+  declare user_id: number;
+  declare user_name: string;
+  declare user_email: string | null;
+  declare display_name: string;
+  declare password: string;
+  declare avatar_url: string | null;
+  declare role_id: number | null;
+  declare is_active: boolean;
+  declare is_locked: boolean;
 }
 
 User.init(

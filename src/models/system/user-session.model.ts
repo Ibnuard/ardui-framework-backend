@@ -7,18 +7,26 @@ export interface SessionAttributes {
   user_token: string;
 }
 
-export interface SessionCreation extends Optional<SessionAttributes, "session_id"> { }
+export interface SessionCreation
+  extends Optional<SessionAttributes, "session_id"> {}
 
-export class Session extends Model<SessionAttributes, SessionCreation> {
-  session_id!: number;
-  user_id!: number;
-  user_token!: string;
-  module_access!: number[];
+export class Session
+  extends Model<SessionAttributes, SessionCreation>
+  implements SessionAttributes
+{
+  declare session_id: number;
+  declare user_id: number;
+  declare user_token: string;
+  declare module_access: number[];
 }
 
 Session.init(
   {
-    session_id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
+    session_id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    },
     user_id: { type: DataTypes.INTEGER, allowNull: false },
     user_token: { type: DataTypes.STRING, allowNull: false },
   },

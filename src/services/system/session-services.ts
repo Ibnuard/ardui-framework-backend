@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
-import { User } from "../../models";
-import { AppError, HashUtils } from "../../utils";
+import { Session, User } from "../../models";
+import { AppError, HashUtils, useTransaction } from "../../utils";
 
 export class SessionServices {
   /**
@@ -8,29 +8,32 @@ export class SessionServices {
    */
 
   async login(payload: { user_name: string; password: string }) {
-    try {
+    return useTransaction(async (t) => {
       const user = await User.findOne({
         where: {
           user_name: payload.user_name,
         },
       });
 
-      if (!user) {
+      // show reesult
+      const userData = user?.get({ plain: true });
+
+      if (!userData) {
         throw new AppError("User not found.", 400);
       }
 
-      if (!user.is_active) {
+      if (userData?.is_active == false) {
         throw new AppError("User is disabled.", 400);
       }
 
-      if (!user.is_locked) {
+      if (userData.is_locked == true) {
         throw new AppError("User is locked.", 400);
       }
 
       // do password validation
       const isValidPassword = HashUtils.comparePassword(
         payload.password,
-        user.password
+        userData.password
       );
 
       if (!isValidPassword) {
@@ -42,9 +45,9 @@ export class SessionServices {
        */
       const token = jwt.sign(
         {
-          id: user.user_id,
-          user_name: user.user_name,
-          role: user.role_id,
+          user_id: userData.user_id,
+          user_name: userData.user_name,
+          role: userData.role_id,
         },
         process.env.JWT_SECRET!,
         {
@@ -55,7 +58,7 @@ export class SessionServices {
       // optional: refresh token
       const refreshToken = jwt.sign(
         {
-          id: user.user_id,
+          id: userData.user_id,
         },
         process.env.JWT_REFRESH_SECRET!,
         {
@@ -63,12 +66,40 @@ export class SessionServices {
         }
       );
 
+      // Save to session db
+      const currentSession = await Session.findByPk(userData.user_id);
+
+      if (currentSession) {
+        await Session.update(
+          { user_token: token },
+          {
+            where: {
+              user_id: userData.user_id,
+            },
+            transaction: t,
+          }
+        );
+      } else {
+        await Session.create(
+          {
+            user_id: userData.user_id,
+            user_token: token,
+          },
+          { transaction: t }
+        );
+      }
+
+      // remove password response
+      delete (userData as any)["password"];
+
       return {
         success: true,
-        data: { ...user, user_token: token, refresh_token: refreshToken },
+        data: {
+          ...userData,
+          user_token: token,
+          refresh_token: refreshToken,
+        },
       };
-    } catch (error: any) {
-      throw error;
-    }
+    });
   }
 }

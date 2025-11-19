@@ -7,13 +7,15 @@ export interface RoleAttributes {
   role_type: string | null;
 }
 
-export interface RoleCreation extends Optional<RoleAttributes, "role_id"> { }
+export interface RoleCreation extends Optional<RoleAttributes, "role_id"> {}
 
-export class Role extends Model<RoleAttributes, RoleCreation>
-  implements RoleAttributes {
-  public role_id!: number;
-  public role_name!: string;
-  public role_type!: string | null;
+export class Role
+  extends Model<RoleAttributes, RoleCreation>
+  implements RoleAttributes
+{
+  declare role_id: number;
+  declare role_name: string;
+  declare role_type: string | null;
 }
 
 Role.init(
