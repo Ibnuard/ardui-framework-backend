@@ -1,35 +1,50 @@
 import { User } from "../../models";
-import { HashUtils, useTransaction } from "../../utils";
+import { AppError, HashUtils, useTransaction } from "../../utils";
 
 export class UserServices {
-    /**
-    * Create new user
-    */
-    async createUser(payload: {
-        user_name: string;
-        display_name: string;
-        user_email?: string | null;
-        password: string;
-        avatar_url?: string | null;
-        role_id?: number | null;
-        is_active?: boolean;
-        is_locked?: boolean;
-    }) {
+  /**
+   * Create new user
+   */
+  async createUser(payload: {
+    user_name: string;
+    display_name: string;
+    user_email?: string | null;
+    password: string;
+    avatar_url?: string | null;
+    role_id?: number | null;
+    is_active?: boolean;
+    is_locked?: boolean;
+  }) {
+    return useTransaction(async (t) => {
+      const exist = await User.findOne({
+        where: {
+          user_name: payload.user_name,
+        },
+      });
 
-        return useTransaction(async (t) => {
-            const hashedPassword = await HashUtils.hashPassword(payload.password);
+      if (exist) {
+        throw new AppError("User already exist.");
+      }
 
-            const user = await User.create({
-                ...payload,
-                password: hashedPassword,
-                is_active: true,
-                is_locked: false
-            }, { transaction: t });
+      const hashedPassword = await HashUtils.hashPassword(payload.password);
 
-            return {
-                success: true,
-                data: user,
-            };
-        })
-    }
+      const user = await User.create(
+        {
+          ...payload,
+          password: hashedPassword,
+          is_active: true,
+          is_locked: false,
+        },
+        { transaction: t }
+      );
+
+      const userData = user.get({ plain: true });
+      delete (userData as any)["password"];
+
+      return {
+        success: true,
+        data: userData,
+      };
+    });
+  }
 }

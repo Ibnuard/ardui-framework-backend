@@ -29,6 +29,6 @@ app.get<object, MessageResponse>("/", (req, res) => {
 app.use("/api/v1", routes);
 
 app.use(errorMiddlewares.notFound);
-app.use(errorMiddlewares.errorHandler);
+app.use(errorMiddlewares.generalErrorHandler);
 
 export default app;
